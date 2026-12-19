@@ -80,3 +80,26 @@ tr.now td { text-align: center; font-weight: 600; color: var(--accent); backgrou
   .grid2 { grid-template-columns: 1fr; } nav { flex-wrap: wrap; } nav a { padding: 5px 8px; }
   .heat { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
 }
+/* M3b */
+.daybar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 18px; }
+.daybar input[type=date] { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-family: inherit; }
+button:disabled { opacity: .4; cursor: default; }
+.explain ul { margin: 0 0 8px; padding-left: 18px; line-height: 1.7; }
+.dim-head.click { cursor: pointer; user-select: none; }
+table.inputs { margin-top: 6px; } table.inputs td { padding: 4px 4px; font-size: 12.5px; }
+.idx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.idx-card { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--text); text-decoration: none; }
+.idx-card:hover { border-color: var(--accent); }
+.idx-px { display: flex; gap: 10px; align-items: baseline; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.idx-px span:first-child { font-size: 20px; font-weight: 700; }
+.idx-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px 8px; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.idx-stats b { color: var(--text); font-weight: 600; } .idx-stats b.up { color: var(--up); } .idx-stats b.down { color: var(--down); }
+.opt-strip { grid-template-columns: repeat(6, 1fr); }
+.grid2.flat { margin-bottom: 0; }
+table.events td { padding: 5px 4px; font-size: 13px; } .nowrap { white-space: nowrap; }
+tr.past td { opacity: .5; } tr.today td { background: var(--bg); font-weight: 600; }
+.pill.imp3 { background: rgba(192,57,43,.14); color: var(--down); } .pill.imp2 { background: rgba(47,91,234,.12); color: var(--accent); }
+.pill.imp1 { background: var(--line); color: var(--muted); }
+.earn-next { padding: 8px 10px; background: var(--bg); border-radius: 8px; margin-bottom: 8px; line-height: 1.7; }
+a.chip { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+@media (max-width: 720px) { .opt-strip { grid-template-columns: repeat(2, 1fr); } .idx-grid { grid-template-columns: 1fr 1fr; } .idx-stats { grid-template-columns: 1fr 1fr; } }

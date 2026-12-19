@@ -4,6 +4,7 @@ import { ErrorBox, Freshness } from "../components/Status";
 import { useApi } from "../components/useApi";
 import { LAYER_LABELS, num, signed } from "../format";
 import type { Chart, StockDetail, Zone } from "../types";
+import { AttentionCard, EarningsCard, OptionsCard, optionLevels, type Level } from "./StockExtras";
 
 const INTERVALS = [["1d", "日线", 600, 130], ["4h", "4 小时", 700, 120], ["1h", "1 小时", 900, 140]] as const;
 const UP = "#2e7d32", DOWN = "#c0392b";
@@ -36,10 +37,11 @@ export function Stock({ symbol }: { symbol: string }) {
         </div>
         {loading && <div className="muted small">切换中…</div>}
         {ch.bars.length === 0 ? <div className="muted">这个周期还没有数据（1H/4H 只覆盖最近约 2 年，且部分基准没有分时数据）。</div>
-          : <PriceChart chart={ch} initial={conf[3]} />}
+          : <PriceChart chart={ch} initial={conf[3]} levels={optionLevels(data.options)} />}
         <p className="muted small">
           K 线已复权。均线：<span style={{ color: MA_COLORS.ma20 }}>MA20</span> / <span style={{ color: MA_COLORS.ma50 }}>MA50</span> / <span style={{ color: MA_COLORS.ma200 }}>MA200</span>（按当前周期计算）。
           阴影 = 支撑（绿）/ 阻力（红）区间：由当前周期最近 250 根 K 线的摆动高低点聚类得出，宽度至少 0.5×ATR。
+          {data.options && " 虚线：Call 墙（橙）/ Put 墙（青）/ 月度 Max Pain（灰），来自期权持仓。"}
           {iv !== "1d" && " 分时时间为交易所当地时间。"}
         </p>
       </section>
@@ -63,6 +65,11 @@ export function Stock({ symbol }: { symbol: string }) {
             <KV k="量比（vs 50 日均量）" v={num(s.vol_ratio_50d, 2)} />
           </tbody></table>
         </section>
+      </div>
+      {data.options && <OptionsCard o={data.options} />}
+      <div className="grid2">
+        <EarningsCard e={data.earnings} />
+        <AttentionCard heat={data.heat} wiki={data.wiki_views} />
       </div>
     </>
   );
@@ -102,7 +109,7 @@ function ZoneRow({ z }: { z: Zone }) {
   );
 }
 
-function PriceChart({ chart, initial }: { chart: Chart; initial: number }) {
+function PriceChart({ chart, initial, levels }: { chart: Chart; initial: number; levels: Level[] }) {
   const option = useMemo(() => {
     const t = chart.bars.map((b) => b[0]);
     const n = t.length;
@@ -140,8 +147,12 @@ function PriceChart({ chart, initial }: { chart: Chart; initial: number }) {
         { name: "K 线", type: "candlestick", data: chart.bars.map((b) => [b[1], b[4], b[3], b[2]]),
           itemStyle: { color: UP, color0: DOWN, borderColor: UP, borderColor0: DOWN },
           markArea: { silent: true, data: zoneAreas },
-          markLine: last == null ? undefined : { silent: true, symbol: "none", label: { formatter: last.toFixed(2), fontSize: 10, position: "end" },
-            lineStyle: { type: "dashed", width: 1, color: "#888" }, data: [{ yAxis: last }] } },
+          markLine: { silent: true, symbol: "none", data: [
+            ...(last == null ? [] : [{ yAxis: last, label: { formatter: last.toFixed(2), fontSize: 10, position: "end" },
+                                       lineStyle: { type: "dashed", width: 1, color: "#888" } }]),
+            ...levels.map((l) => ({ yAxis: l.y, label: { formatter: l.label, fontSize: 9, position: "insideStartTop", color: l.color },
+                                   lineStyle: { type: [6, 4], width: 1.2, color: l.color } })),
+          ] } },
         line("MA20", o.ma20, 0, MA_COLORS.ma20),
         line("MA50", o.ma50, 0, MA_COLORS.ma50),
         line("MA200", o.ma200, 0, MA_COLORS.ma200, 1.6),
@@ -154,6 +165,6 @@ function PriceChart({ chart, initial }: { chart: Chart; initial: number }) {
         line("信号", o.signal, 3, "#409eff", 1),
       ],
     };
-  }, [chart, initial]);
+  }, [chart, initial, levels]);
   return <EChart option={option} height={640} />;
 }
