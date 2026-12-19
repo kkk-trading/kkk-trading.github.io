@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { loadConfig } from "./api";
+import { Flows } from "./pages/Flows";
 import { Indices } from "./pages/Indices";
 import { Macro } from "./pages/Macro";
 import { Regime } from "./pages/Regime";
@@ -8,7 +9,7 @@ import { Stock } from "./pages/Stock";
 import { Stocks } from "./pages/Stocks";
 import { Today } from "./pages/Today";
 
-const NAV = [["today", "今日读数"], ["regime", "市场环境"], ["indices", "指数"], ["stocks", "股票池"], ["macro", "宏观"], ["settings", "设置"]] as const;
+const NAV = [["today", "今日读数"], ["regime", "市场环境"], ["indices", "指数"], ["stocks", "股票池"], ["flows", "资金流向"], ["macro", "宏观"], ["settings", "设置"]] as const;
 type Route = { page: (typeof NAV)[number][0] | "stock"; arg?: string };
 
 // hash routes: #today, #stocks, #stock/NVDA, ...
@@ -43,10 +44,11 @@ export function App() {
         {route.page === "regime" && <Regime />}
         {route.page === "stocks" && <Stocks />}
         {route.page === "stock" && route.arg && <Stock key={route.arg} symbol={route.arg} />}
+        {route.page === "flows" && <Flows />}
         {route.page === "macro" && <Macro />}
         {route.page === "settings" && <Settings />}
       </main>
-      <footer className="muted small">个人研究工具，不构成投资建议。数据来源：Yahoo Finance、Cboe、FRED、CFTC、美联储、BEA、ApeWisdom、Wikimedia。</footer>
+      <footer className="muted small">个人研究工具，不构成投资建议。数据来源：Yahoo Finance、Cboe、FRED、CFTC、FINRA、美联储、BEA、ApeWisdom、Wikimedia。</footer>
     </div>
   );
 }

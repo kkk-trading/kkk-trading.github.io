@@ -4,6 +4,7 @@ import { ErrorBox, Freshness } from "../components/Status";
 import { useApi } from "../components/useApi";
 import { LAYER_LABELS, num, signed } from "../format";
 import type { Chart, StockDetail, Zone } from "../types";
+import { FlowCard } from "./FlowParts";
 import { AttentionCard, EarningsCard, OptionsCard, optionLevels, type Level } from "./StockExtras";
 
 const INTERVALS = [["1d", "日线", 600, 130], ["4h", "4 小时", 700, 120], ["1h", "1 小时", 900, 140]] as const;
@@ -67,6 +68,7 @@ export function Stock({ symbol }: { symbol: string }) {
         </section>
       </div>
       {data.options && <OptionsCard o={data.options} />}
+      {data.flow && <FlowCard f={data.flow} />}
       <div className="grid2">
         <EarningsCard e={data.earnings} />
         <AttentionCard heat={data.heat} wiki={data.wiki_views} />

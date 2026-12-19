@@ -103,3 +103,7 @@ tr.past td { opacity: .5; } tr.today td { background: var(--bg); font-weight: 60
 .earn-next { padding: 8px 10px; background: var(--bg); border-radius: 8px; margin-bottom: 8px; line-height: 1.7; }
 a.chip { color: var(--text); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
 @media (max-width: 720px) { .opt-strip { grid-template-columns: repeat(2, 1fr); } .idx-grid { grid-template-columns: 1fr 1fr; } .idx-stats { grid-template-columns: 1fr 1fr; } }
+/* M4 money flow */
+table.stocks th.click { cursor: pointer; user-select: none; }
+table.stocks tr.sel td { background: rgba(47,91,234,.07); }
+.warn { background: rgba(230,126,34,.12); color: #a85d12; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }

@@ -39,7 +39,7 @@ export interface StockSetup extends StockRow {
   high_52w: number | null; low_52w: number | null; zones: Zone[];
 }
 export type StockDetail = View<StockSetup> & { chart: Chart; options: Options | null; earnings: Earnings | null;
-  heat: HeatRow | null; wiki_views: [string, number][] };
+  heat: HeatRow | null; wiki_views: [string, number][]; flow: StockFlow | null };
 
 export interface MacroSeries { label: string; source: string; last: string; symbol?: string; points: [string, number][] }
 export type Macro = Record<string, MacroSeries>;
@@ -59,6 +59,7 @@ export interface Indices { groups: { key: string; label: string; items: IndexIte
 export interface Expiry { expiry: string; days: number; monthly: boolean; max_pain: number | null; call_oi: number; put_oi: number;
   strike?: number; straddle?: number; move_pct?: number; atm_iv?: number }
 export interface Options {
+  stale?: boolean;
   as_of: string; spot: number; data_time: string; iv30: number | null;
   call_wall: number | null; put_wall: number | null; call_wall_pct: number | null; put_wall_pct: number | null;
   top_calls: { strike: number; oi: number }[]; top_puts: { strike: number; oi: number }[];
@@ -83,3 +84,40 @@ export interface Heat { rows: HeatRow[]; reddit_as_of: string | null; pool_reddi
 export interface CalEvent { date: string; time: string | null; title: string; kind: string; importance: number; detail?: string;
   symbol?: string; timing?: Timing; implied_move_pct?: number | null }
 export interface Calendar { events: CalEvent[]; macro_as_of: string | null }
+
+// ---- M4 money flow ----
+export interface Unusual { symbol?: string; as_of?: string; spot?: number; expiry: string; days: number; cp: "C" | "P"; strike: number;
+  vol: number; oi: number; vol_oi: number | null; price: number | null; premium: number | null; iv: number | null; delta: number | null;
+  moneyness_pct: number | null }
+export interface DailyOffex { date: string; offex_pct: number | null; offex_pct_20d: number | null; offex_pct_rank_1y: number | null;
+  short_pct: number | null; short_pct_20d: number | null; short_pct_rank_1y: number | null; series?: [string, number | null, number | null][] }
+export interface MixWeek { week: string; sessions: number; volume: number; ats_pct: number | null; wholesaler_pct: number | null;
+  otc_other_pct: number | null; exchange_pct: number | null; offex_pct: number | null }
+export interface MixSummary { week?: string; ats_pct?: number | null; wholesaler_pct?: number | null; otc_other_pct?: number | null;
+  exchange_pct?: number | null; ats_pct_avg12w?: number | null; ats_pct_chg_vs_12w?: number | null; wholesaler_pct_avg12w?: number | null;
+  wholesaler_pct_chg_vs_12w?: number | null }
+export interface PriceVolume { cmf20?: number | null; cmf20_5d_ago?: number | null; cmf20_rank_1y?: number | null;
+  up_volume_share_20d?: number | null; vol_ratio_20_50?: number | null }
+export interface FlowOptions { as_of: string; unusual: Unusual[]; unusual_count: number; unusual_call_premium: number | null;
+  unusual_put_premium: number | null; call_premium: number | null; put_premium: number | null; call_premium_share: number | null;
+  pcr_vol: number | null; spot: number | null }
+export interface StockFlow { as_of: string; symbol: string; price_volume: PriceVolume; daily?: DailyOffex | Record<string, never>;
+  weekly?: MixWeek[]; weekly_summary?: MixSummary; options?: FlowOptions }
+export interface CftcGroup { label: string; net: number | null; net_pct_oi: number | null; chg_1w: number | null; chg_4w: number | null; pct_rank_3y: number | null }
+export interface CftcBlock { key: string; label: string; report_date: string; published: string; open_interest: number | null;
+  groups: Record<string, CftcGroup>; history: { date: string; ASSET_MGR?: number; LEV?: number; DEALER?: number }[] }
+export interface CtaLookback { days: number; label: string; signal: number | null; ret_pct: number | null; flip_level: number | null;
+  flip_pct: number | null; full_long_level: number | null; full_short_level: number | null }
+export interface Cta { symbol: string; label: string; as_of: string; close: number; trend: number; exposure: number; scale: number;
+  vol_ann_pct: number; max_exposure: number; exposure_pct_rank_5y: number | null; exposure_chg_5d: number | null; exposure_chg_20d: number | null;
+  lookbacks: CtaLookback[]; scenarios: { move_pct: number; price: number; exposure: number; change: number }[];
+  nearest_sell_trigger: CtaLookback | null; nearest_buy_trigger: CtaLookback | null; history: [string, number, number][] }
+export interface FlowRow { symbol: string; layer: string | null; offex_pct: number | null; offex_pct_20d: number | null; offex_pct_rank_1y: number | null;
+  short_pct: number | null; short_pct_rank_1y: number | null; ats_pct: number | null; ats_pct_chg_vs_12w: number | null;
+  wholesaler_pct: number | null; wholesaler_pct_chg_vs_12w: number | null; mix_week: string | null; cmf20: number | null;
+  up_volume_share_20d: number | null; vol_ratio_20_50: number | null; unusual_count: number | null; unusual_call_premium: number | null;
+  unusual_put_premium: number | null; call_premium_share: number | null }
+export interface FlowMarket { options_stale: string[]; cftc: CftcBlock[]; cta: Cta[]; cta_check: Record<string, { corr_level: number | null; corr_change_4w: number | null }> | null;
+  pool_daily: DailyOffex; pool_weekly: MixWeek[]; rows: FlowRow[]; unusual: Unusual[];
+  etfs: Record<string, { daily: DailyOffex | null; weekly_summary: MixSummary | null; price_volume: PriceVolume | null }>;
+  cta_params: { lookbacks: Record<string, string>; vol_window: number; target_vol: number; cap: number }; wholesalers: string[] }

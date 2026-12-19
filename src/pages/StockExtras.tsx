@@ -7,7 +7,7 @@ export type Level = { y: number; label: string; color: string };
 const CALL = "#e67e22", PUT = "#16a085", PAIN = "#7f8c8d";
 
 export function optionLevels(o: Options | null): Level[] {
-  if (!o) return [];
+  if (!o || o.stale) return [];
   const out: Level[] = [];
   if (o.call_wall) out.push({ y: o.call_wall, label: `Call 墙 ${o.call_wall}`, color: CALL });
   if (o.put_wall) out.push({ y: o.put_wall, label: `Put 墙 ${o.put_wall}`, color: PUT });
@@ -57,6 +57,7 @@ export function OptionsCard({ o }: { o: Options }) {
   return (
     <section className="card">
       <div className="row"><h2>期权持仓 <span className="muted small">Cboe 延时数据 · {o.data_time.slice(0, 16)} · OI 为上一交易日</span></h2></div>
+      {o.stale && <div className="warn small">⚠ Cboe 这只代码的数据停在 {o.data_time.slice(0, 10)}，没有随行情更新（Cboe 的问题，不是本站漏抓）。下面的墙位 / Max Pain 已过时，仅供参考，也不再画到 K 线上。</div>}
       <div className="strip opt-strip">
         <S k="上方 Call 墙" v={o.call_wall ? `${o.call_wall}（${signed(o.call_wall_pct, 1)}%）` : "—"} />
         <S k="下方 Put 墙" v={o.put_wall ? `${o.put_wall}（${signed(o.put_wall_pct, 1)}%）` : "—"} />

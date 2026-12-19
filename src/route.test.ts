@@ -10,6 +10,7 @@ describe("routes", () => {
     expect(parseRoute("#today/2026-12-17", true)).toEqual({ page: "today", arg: "2026-12-17" });
     expect(parseRoute("#today/garbage", true)).toEqual({ page: "today" });
     expect(parseRoute("#indices", true)).toEqual({ page: "indices" });
+    expect(parseRoute("#flows", true)).toEqual({ page: "flows" });
     expect(parseRoute("", false)).toEqual({ page: "settings" });
     expect(parseRoute("#nope", true)).toEqual({ page: "today" });
   });
