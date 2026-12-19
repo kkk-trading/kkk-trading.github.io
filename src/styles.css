@@ -54,3 +54,29 @@ footer { margin: 24px 0 8px; text-align: center; }
   .hero { grid-template-columns: 1fr; } .strip { grid-template-columns: repeat(2, 1fr); }
   .dims { grid-template-columns: 1fr; } .hide-sm { display: none; } .score { font-size: 52px; }
 }
+/* M3a: stocks / stock / macro */
+.heat-layer { margin-bottom: 12px; }
+.heat-title { font-weight: 600; margin-bottom: 6px; font-size: 13.5px; }
+.heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px; }
+.tile { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 2px; border-radius: 6px;
+  color: var(--text); text-decoration: none; font-variant-numeric: tabular-nums; font-size: 12px; min-height: 46px; }
+.tile b { font-size: 12.5px; } .tile:hover { outline: 2px solid var(--accent); }
+.wrap-seg { flex-wrap: wrap; }
+.search { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); width: 140px; }
+.table-scroll { overflow-x: auto; margin-top: 10px; }
+table.stocks td, table.stocks th { white-space: nowrap; padding: 7px 6px; font-size: 13px; }
+th.sortable { cursor: pointer; user-select: none; } th.sortable:hover { color: var(--text); }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--bg); }
+.back { margin-bottom: 8px; } .back a { color: var(--muted); text-decoration: none; }
+.stock-head { display: flex; align-items: baseline; gap: 12px; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.stock-head .sym { font-size: 26px; font-weight: 800; } .stock-head .px { font-size: 22px; font-weight: 600; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .grid2 > .card { margin-bottom: 0; }
+.grid2 { margin-bottom: 14px; }
+table.kv td:first-child { width: 42%; }
+tr.now td { text-align: center; font-weight: 600; color: var(--accent); background: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 6px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.chip i { display: inline-block; width: 10px; height: 3px; margin-right: 5px; vertical-align: middle; border-radius: 2px; }
+@media (max-width: 720px) {
+  .grid2 { grid-template-columns: 1fr; } nav { flex-wrap: wrap; } nav a { padding: 5px 8px; }
+  .heat { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
+}

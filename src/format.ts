@@ -26,3 +26,7 @@ export function daysOld(isoDate: string, now = new Date()): number {
   const d = new Date(isoDate + "T00:00:00Z");
   return Math.floor((now.getTime() - d.getTime()) / 86_400_000);
 }
+
+export const LAYER_LABELS: Record<string, string> = {
+  energy: "能源层", chips: "芯片层", infrastructure: "基础设施层", models: "模型层", applications: "应用层",
+};

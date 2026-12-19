@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 import * as echarts from "echarts/core";
-import { BarChart, GaugeChart, LineChart } from "echarts/charts";
+import { BarChart, CandlestickChart, GaugeChart, LineChart } from "echarts/charts";
 import { DataZoomComponent, GridComponent, LegendComponent, MarkAreaComponent, MarkLineComponent,
          TooltipComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 
-echarts.use([BarChart, GaugeChart, LineChart, DataZoomComponent, GridComponent, LegendComponent,
+echarts.use([BarChart, CandlestickChart, GaugeChart, LineChart, DataZoomComponent, GridComponent, LegendComponent,
              MarkAreaComponent, MarkLineComponent, TooltipComponent, CanvasRenderer]);
 
 type Option = Parameters<echarts.ECharts["setOption"]>[0];
