@@ -107,6 +107,7 @@ a.chip { color: var(--text); text-decoration: none; border: 1px solid var(--line
 table.stocks th.click { cursor: pointer; user-select: none; }
 table.stocks tr.sel td { background: rgba(47,91,234,.07); }
 .warn { background: rgba(230,126,34,.12); color: #a85d12; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+.good { background: rgba(46,125,50,.14); color: var(--up); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
 /* M4.5 intraday */
 .card.live { border-color: rgba(47,91,234,.45); }
 .live-grid { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: center; }

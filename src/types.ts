@@ -39,7 +39,7 @@ export interface StockSetup extends StockRow {
   high_52w: number | null; low_52w: number | null; zones: Zone[];
 }
 export type StockDetail = View<StockSetup> & { chart: Chart; options: Options | null; earnings: Earnings | null;
-  heat: HeatRow | null; wiki_views: [string, number][]; flow: StockFlow | null };
+  heat: HeatRow | null; wiki_views: [string, number][]; flow: StockFlow | null; insider: Insider | null; inst: Inst | null };
 
 export interface MacroSeries { label: string; source: string; last: string; symbol?: string; points: [string, number][] }
 export type Macro = Record<string, MacroSeries>;
@@ -116,8 +116,10 @@ export interface FlowRow { symbol: string; layer: string | null; offex_pct: numb
   short_pct: number | null; short_pct_rank_1y: number | null; ats_pct: number | null; ats_pct_chg_vs_12w: number | null;
   wholesaler_pct: number | null; wholesaler_pct_chg_vs_12w: number | null; mix_week: string | null; cmf20: number | null;
   up_volume_share_20d: number | null; vol_ratio_20_50: number | null; unusual_count: number | null; unusual_call_premium: number | null;
-  unusual_put_premium: number | null; call_premium_share: number | null }
-export interface FlowMarket { options_stale: string[]; cftc: CftcBlock[]; cta: Cta[]; cta_check: Record<string, { corr_level: number | null; corr_change_4w: number | null }> | null;
+  unusual_put_premium: number | null; call_premium_share: number | null; insider_buy_90d?: number | null;
+  insider_sell_disc_90d?: number | null; insider_net_90d?: number | null; insider_cluster_buy?: boolean | null;
+  inst_holders_chg?: number | null; inst_shares_chg_pct?: number | null; inst_period?: string | null }
+export interface FlowMarket { options_stale: string[]; insider_buys?: InsiderTxSym[]; insider_sells?: InsiderTxSym[]; cftc: CftcBlock[]; cta: Cta[]; cta_check: Record<string, { corr_level: number | null; corr_change_4w: number | null }> | null;
   pool_daily: DailyOffex; pool_weekly: MixWeek[]; rows: FlowRow[]; unusual: Unusual[];
   etfs: Record<string, { daily: DailyOffex | null; weekly_summary: MixSummary | null; price_volume: PriceVolume | null }>;
   cta_params: { lookbacks: Record<string, string>; vol_window: number; target_vol: number; cap: number }; wholesalers: string[] }
@@ -141,3 +143,23 @@ export interface LiveData { status: string; day: string; time: string; mode: str
   gainers: LiveQuote[]; losers: LiveQuote[]; cta: LiveCta[]; walls: { etfs: WallRow[]; near: WallRow[]; near_pct: number } }
 export interface Live { day: string; as_of: string; computed_at: string; data: LiveData; ticks: { time: string; score: number; regime: string }[];
   official_as_of: string | null; final: boolean }
+
+// ---- M4.6 SEC ----
+export interface InsiderTx { date: string; filed: string | null; owner: string | null; roles: string[]; code: string; label: string;
+  ad: string | null; shares: number | null; price: number | null; value: number | null; plan_10b5_1: boolean;
+  owned_after: number | null; direct: string | null; accession: string | null; n_owners?: number; amendment?: boolean }
+export type InsiderTxSym = InsiderTx & { symbol: string };
+export interface InsiderWindow { buy_count: number; buy_insiders: number; buy_value: number | null; sell_count: number;
+  sell_insiders: number; sell_value: number | null; sell_value_planned: number | null; sell_value_discretionary: number | null;
+  net_value: number | null }
+export interface Insider { as_of: string; windows: Record<"30" | "90" | "365", InsiderWindow>; cluster_buy_30d: boolean;
+  last_buy: InsiderTx | null; monthly: { month: string; buy: number | null; sell: number | null }[]; recent: InsiderTx[];
+  n_transactions: number }
+export interface InstHolder { name: string; shares: number | null; value_now: number | null; pct_of_13f: number | null;
+  chg_shares: number | null; chg_pct: number | null; new: boolean; not_comparable?: boolean }
+export interface InstMover { name: string; chg_shares: number | null; chg_value_now: number | null; status: "new" | "closed" | "changed" }
+export interface Inst { as_of: string; symbol: string; period: string; prev_period: string | null; dataset: string; cusip: string;
+  issuer: string; holders: number; holders_prev: number | null; holders_chg: number | null; shares: number | null;
+  shares_prev: number | null; shares_chg_pct: number | null; new_positions: number | null; closed_positions: number | null;
+  increased: number | null; decreased: number | null; comparable_holders: number | null; not_comparable: number | null;
+  top_holders: InstHolder[]; top_buyers: InstMover[]; top_sellers: InstMover[] }
