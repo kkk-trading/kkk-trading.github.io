@@ -107,3 +107,15 @@ a.chip { color: var(--text); text-decoration: none; border: 1px solid var(--line
 table.stocks th.click { cursor: pointer; user-select: none; }
 table.stocks tr.sel td { background: rgba(47,91,234,.07); }
 .warn { background: rgba(230,126,34,.12); color: #a85d12; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
+/* M4.5 intraday */
+.card.live { border-color: rgba(47,91,234,.45); }
+.live-grid { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: center; }
+.live-dims { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 14px; margin: 8px 0 12px; font-size: 13px; }
+.live-dim { display: flex; align-items: center; gap: 6px; } .live-dim b { font-variant-numeric: tabular-nums; min-width: 22px; text-align: right; }
+.live-dim > span:first-child { flex: 1; }
+.live-strip { grid-template-columns: repeat(6, 1fr); margin: 10px 0; }
+.movers { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; } .movers a { margin-left: 10px; color: var(--text); text-decoration: none; }
+@media (max-width: 720px) {
+  .live-grid { grid-template-columns: 1fr; } .live-dims { grid-template-columns: repeat(2, 1fr); }
+  .live-strip { grid-template-columns: repeat(3, 1fr); }
+}

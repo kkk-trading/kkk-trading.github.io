@@ -121,3 +121,23 @@ export interface FlowMarket { options_stale: string[]; cftc: CftcBlock[]; cta: C
   pool_daily: DailyOffex; pool_weekly: MixWeek[]; rows: FlowRow[]; unusual: Unusual[];
   etfs: Record<string, { daily: DailyOffex | null; weekly_summary: MixSummary | null; price_volume: PriceVolume | null }>;
   cta_params: { lookbacks: Record<string, string>; vol_window: number; target_vol: number; cap: number }; wholesalers: string[] }
+
+// ---- M4.5 intraday ----
+export interface LiveDim { weight: number; score: number | null; live: boolean; held_reason: string | null }
+export interface LiveQuote { symbol: string; price: number | null; prev_close: number | null; change_pct: number | null;
+  high: number | null; low: number | null; time: string }
+export interface LiveCta { symbol: string; label: string; price: number; change_pct: number | null; exposure_prev: number;
+  exposure_if_close_now: number; exposure_change: number; max_exposure: number; lookbacks: CtaLookback[];
+  nearest_sell_trigger: CtaLookback | null; nearest_buy_trigger: CtaLookback | null }
+export interface WallRow { symbol: string; price: number; change_pct: number | null; options_as_of: string;
+  call_wall: number | null; call_wall_dist_pct: number | null; put_wall: number | null; put_wall_dist_pct: number | null;
+  max_pain_monthly: number | null; max_pain_monthly_dist_pct: number | null; monthly_expiry: string | null; crossed?: boolean }
+export interface LiveData { status: string; day: string; time: string; mode: string; volume_frac: number | null;
+  sentiment: { score: number; label: string; stance: string; dimensions: Record<string, LiveDim> };
+  prev_official: { as_of: string; score: number; label: string } | null;
+  regime: { overall: "risk_on" | "risk_off" | "mixed"; risk_on: number; risk_off: number };
+  strip: LiveQuote[]; vix: { value: number | null; prev: number | null };
+  breadth: { n: number; up: number; down: number; avg_change_pct: number | null; pct_above_ma50: number | null; pct_above_ma200: number | null };
+  gainers: LiveQuote[]; losers: LiveQuote[]; cta: LiveCta[]; walls: { etfs: WallRow[]; near: WallRow[]; near_pct: number } }
+export interface Live { day: string; as_of: string; computed_at: string; data: LiveData; ticks: { time: string; score: number; regime: string }[];
+  official_as_of: string | null; final: boolean }

@@ -4,6 +4,7 @@ import { ErrorBox, Freshness } from "../components/Status";
 import { useApi } from "../components/useApi";
 import { DIM_LABELS, LAYER_LABELS, num, scoreColor, signed } from "../format";
 import type { Calendar, Dimension, Heat, MarketPoint, SentimentAt, SentimentPoint } from "../types";
+import { LiveSection } from "./Live";
 import { EventList } from "./Macro";
 
 const RANGES = [[90, "3 月"], [365, "1 年"], [365 * 3, "3 年"], [365 * 20, "全部"]] as const;
@@ -40,6 +41,8 @@ export function Today({ day }: { day?: string }) {
         {!isLatest && <button className="primary" onClick={() => goDay(null)}>回到最新</button>}
         <span className="muted small">{isLatest ? "最新读数" : `历史读数（${a.as_of}）`} · 也可以点下方历史走势图跳到某一天</span>
       </section>
+
+      {isLatest && <LiveSection />}
 
       <section className="card hero">
         <div className="hero-left">
