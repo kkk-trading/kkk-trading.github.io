@@ -39,7 +39,8 @@ export interface StockSetup extends StockRow {
   high_52w: number | null; low_52w: number | null; zones: Zone[];
 }
 export type StockDetail = View<StockSetup> & { chart: Chart; options: Options | null; earnings: Earnings | null;
-  heat: HeatRow | null; wiki_views: [string, number][]; flow: StockFlow | null; insider: Insider | null; inst: Inst | null };
+  heat: HeatRow | null; wiki_views: [string, number][]; flow: StockFlow | null; insider: Insider | null; inst: Inst | null;
+  smart: Smart | null };
 
 export interface MacroSeries { label: string; source: string; last: string; symbol?: string; points: [string, number][] }
 export type Macro = Record<string, MacroSeries>;
@@ -118,8 +119,10 @@ export interface FlowRow { symbol: string; layer: string | null; offex_pct: numb
   up_volume_share_20d: number | null; vol_ratio_20_50: number | null; unusual_count: number | null; unusual_call_premium: number | null;
   unusual_put_premium: number | null; call_premium_share: number | null; insider_buy_90d?: number | null;
   insider_sell_disc_90d?: number | null; insider_net_90d?: number | null; insider_cluster_buy?: boolean | null;
-  inst_holders_chg?: number | null; inst_shares_chg_pct?: number | null; inst_period?: string | null }
-export interface FlowMarket { options_stale: string[]; insider_buys?: InsiderTxSym[]; insider_sells?: InsiderTxSym[]; cftc: CftcBlock[]; cta: Cta[]; cta_check: Record<string, { corr_level: number | null; corr_change_4w: number | null }> | null;
+  inst_holders_chg?: number | null; inst_shares_chg_pct?: number | null; inst_period?: string | null;
+  si_chg?: number | null; si_dtc?: number | null; si_pct?: number | null; si_date?: string | null;
+  rally_label?: RallyLabel | null; rally_pct?: number | null }
+export interface FlowMarket { smart?: SmartMarket | null; options_stale: string[]; insider_buys?: InsiderTxSym[]; insider_sells?: InsiderTxSym[]; cftc: CftcBlock[]; cta: Cta[]; cta_check: Record<string, { corr_level: number | null; corr_change_4w: number | null }> | null;
   pool_daily: DailyOffex; pool_weekly: MixWeek[]; rows: FlowRow[]; unusual: Unusual[];
   etfs: Record<string, { daily: DailyOffex | null; weekly_summary: MixSummary | null; price_volume: PriceVolume | null }>;
   cta_params: { lookbacks: Record<string, string>; vol_window: number; target_vol: number; cap: number }; wholesalers: string[] }
@@ -163,3 +166,25 @@ export interface Inst { as_of: string; symbol: string; period: string; prev_peri
   shares_prev: number | null; shares_chg_pct: number | null; new_positions: number | null; closed_positions: number | null;
   increased: number | null; decreased: number | null; comparable_holders: number | null; not_comparable: number | null;
   top_holders: InstHolder[]; top_buyers: InstMover[]; top_sellers: InstMover[] }
+
+// ---- M4.7 smart money ----
+export type RallyLabel = "accumulation" | "covering" | "retail" | "mixed" | "none";
+export interface Signal { key: string; label: string; ok: boolean | null; value: number | string | null; as_of: string | null }
+export interface Rally { as_of: string; rally_pct: number | null; days_from_low: number; in_rally: boolean; label: RallyLabel;
+  scores: Record<"accumulation" | "covering" | "retail", { score: number | null; available: number }>;
+  signals: Record<"accumulation" | "covering" | "retail", Signal[]>; context?: Signal }
+export interface ShortInterest { date: string; shares_short: number | null; chg_1: number | null; chg_2: number | null; chg_6: number | null;
+  days_to_cover: number | null; days_to_cover_prev: number | null; pct_shares: number | null; pct_shares_prev: number | null;
+  rank_1y: number | null; history: [string, number | null, number | null][] }
+export interface EtfFlow { symbol: string; label: string; source: string; observations: number; date?: string; first?: string;
+  aum?: number | null; flow_1d?: number | null; flow_5d?: number | null; flow_20d?: number | null; flow_60d?: number | null;
+  flow_20d_pct_aum?: number | null; flow_20d_rank_3y?: number | null; down_day_flow_20d?: number | null;
+  up_day_flow_20d?: number | null; history?: [string, number | null][] }
+export interface Smart { as_of: string; short_interest: ShortInterest | null; rally: Rally | null; etf_flow: EtfFlow | null }
+export interface Absorption { peak: string; trough: string; peak_px: number; trough_px: number; dd_pct: number; ongoing: boolean;
+  falling: boolean; sessions: number; rebound_pct: number | null; as_of: string; checks: Signal[]; passed: number; available: number;
+  venue: { weeks: string[]; ats_chg: number | null; wholesaler_chg: number | null; reading: string } | null;
+  rebound: { sessions: number; pct: number | null; volume_vs_decline: number | null; etf_flow: number | null; retraced_pct: number | null } | null }
+export interface SmartPanel { symbol: string; label: string; cftc: string | null; absorption: Absorption | null; rally: Rally | null;
+  etf_flow: EtfFlow | null }
+export interface SmartMarket { as_of: string; etfs: EtfFlow[]; panels: SmartPanel[]; not_collected: Record<string, string> }

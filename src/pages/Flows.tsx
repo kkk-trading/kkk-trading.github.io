@@ -6,6 +6,7 @@ import { LAYER_LABELS, num, signed } from "../format";
 import type { CftcBlock, Cta, FlowMarket, FlowRow, View } from "../types";
 import { MixChart, OffexChart, Stat, UnusualTable, big } from "./FlowParts";
 import { InsiderTable } from "./SecParts";
+import { AbsorbCard, EtfFlowCard, RALLY_LABELS } from "./SmartParts";
 
 export function Flows() {
   const { data, error } = useApi<View<FlowMarket>>("/api/flows");
@@ -20,9 +21,12 @@ export function Flows() {
           没有任何公开数据能把成交量直接标成「机构 / 散户 / CTA」。本页把能公开验证的线索放在一起，每项都注明来源和滞后：
           <b>期货持仓</b>（CFTC 按交易者类别，周度）、<b>CTA 模型估算</b>（趋势跟踪模型，不是实际持仓）、
           <b>成交场所</b>（FINRA：暗池≈机构，散户批发商≈散户，日度/周度）、<b>异常期权</b>（Cboe，日度）、
-          <b>内部人交易</b>（SEC Form 4，2 个工作日）、<b>机构持仓</b>（SEC 13F，季度，晚 45 天）。
+          <b>内部人交易</b>（SEC Form 4，2 个工作日）、<b>机构持仓</b>（SEC 13F，季度，晚 45 天）、
+          <b>ETF 申购赎回</b>（基金发行方，日度）、<b>空头持仓</b>（FINRA，每月两期）。最上面把这些线索合成「回调时谁在承接」和「上涨属于哪一类」。
         </p>
       </section>
+      {m.smart && <AbsorbCard m={m.smart} />}
+      {m.smart && <EtfFlowCard m={m.smart} />}
       <CtaCard cta={m.cta} check={m.cta_check} params={m.cta_params} />
       <CftcCard blocks={m.cftc} />
       <VenueCard m={m} />
@@ -216,6 +220,9 @@ const COLS: Col[] = [
   ["insider_net_90d", "内部人净额 90 天", (r) => (r.insider_net_90d! >= 0 ? "+$" : "−$") + big(Math.abs(r.insider_net_90d!)) + (r.insider_cluster_buy ? " ★" : "")],
   ["inst_holders_chg", "13F 机构数变化", (r) => signed(r.inst_holders_chg, 0)],
   ["inst_shares_chg_pct", "13F 持股变化", (r) => `${signed(r.inst_shares_chg_pct, 1)}%`],
+  ["si_chg", "空头变化（上期）", (r) => `${signed(r.si_chg, 1)}%`],
+  ["si_dtc", "回补天数", (r) => num(r.si_dtc, 1)],
+  ["rally_pct", "上涨类型", (r) => `${RALLY_LABELS[r.rally_label ?? "none"]} ${signed(r.rally_pct, 0)}%`],
 ];
 
 function Leaders({ rows }: { rows: FlowRow[] }) {
@@ -241,7 +248,7 @@ function Leaders({ rows }: { rows: FlowRow[] }) {
             {COLS.map(([k, , f]) => <td key={k}>{r[k] == null ? "—" : f(r)}</td>)}</tr>
         ))}</tbody>
       </table></div>
-      <p className="muted small">非美股（日/韩/台/港）没有 FINRA 和 Cboe 数据，只有 CMF 和量比。★ = 近 30 天集体买入。13F 列为最新季度 vs 上季度。CMF &gt; 0 表示收盘多靠近当日高点且放量，是量价代理，不是真实资金流。</p>
+      <p className="muted small">非美股（日/韩/台/港）没有 FINRA 和 Cboe 数据，只有 CMF 和量比。★ = 近 30 天集体买入。13F 列为最新季度 vs 上季度。上涨类型按距 20 日低点的涨幅排序，类型判断见个股页。CMF &gt; 0 表示收盘多靠近当日高点且放量，是量价代理，不是真实资金流。</p>
     </section>
   );
 }

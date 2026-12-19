@@ -6,6 +6,7 @@ import { LAYER_LABELS, num, signed } from "../format";
 import type { Chart, StockDetail, Zone } from "../types";
 import { FlowCard } from "./FlowParts";
 import { InsiderCard, InstCard } from "./SecParts";
+import { SmartCard } from "./SmartParts";
 import { AttentionCard, EarningsCard, OptionsCard, optionLevels, type Level } from "./StockExtras";
 
 const INTERVALS = [["1d", "日线", 600, 130], ["4h", "4 小时", 700, 120], ["1h", "1 小时", 900, 140]] as const;
@@ -70,6 +71,7 @@ export function Stock({ symbol }: { symbol: string }) {
       </div>
       {data.options && <OptionsCard o={data.options} />}
       {data.flow && <FlowCard f={data.flow} />}
+      {data.smart && <SmartCard d={data.smart} />}
       {data.insider && <InsiderCard d={data.insider} />}
       {data.inst && <InstCard d={data.inst} />}
       <div className="grid2">

@@ -120,3 +120,11 @@ table.stocks tr.sel td { background: rgba(47,91,234,.07); }
   .live-grid { grid-template-columns: 1fr; } .live-dims { grid-template-columns: repeat(2, 1fr); }
   .live-strip { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* M4.7 */
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1100px) { .grid3 { grid-template-columns: 1fr; } }
+.rally-type { border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 8px; padding: 8px 10px; }
+.rally-type.sel { border-color: #2f5bea; box-shadow: 0 0 0 1px #2f5bea inset; }
+table.signals { width: 100%; } table.signals td { padding: 3px 4px; vertical-align: top; }
+.rally-type table.signals { table-layout: fixed; } .rally-type table.signals td { overflow-wrap: anywhere; white-space: normal; }
